@@ -1,7 +1,9 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Hello World",
+  title: "TabNews AI · Em construção",
+  description:
+    "Estamos neste exato momento reconstruindo o TabNews, um lugar na internet para quem trabalha com tecnologia e precisa consumir conteúdos com valor concreto.",
 };
 
 export const viewport = {
