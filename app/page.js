@@ -1,4 +1,8 @@
-import ConfettiAnimation from "./confetti";
+import { Suspense } from "react";
+import dynamicImport from "next/dynamic";
+import { preconnect } from "react-dom";
+
+const ConfettiAnimation = dynamicImport(() => import("./confetti"));
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -9,6 +13,7 @@ async function getTotalContents() {
       "https://www.tabnews.com.br/api/v1/contents?strategy=new&per_page=1",
       {
         cache: "no-store",
+        signal: AbortSignal.timeout(5000),
         headers: {
           Accept: "application/json",
           "User-Agent": "clone-tabnews-ia",
@@ -32,8 +37,44 @@ async function getTotalContents() {
   }
 }
 
-export default async function Home() {
+async function TabNewsStats() {
   const totalContents = await getTotalContents();
+
+  return (
+    <section className="stats-section" aria-label="Estatísticas do TabNews">
+      <p className="stats-text">
+        Total de conteúdos publicados no TabNews:{" "}
+        <strong className="stats-value" data-total={totalContents ?? ""}>
+          {totalContents !== null
+            ? totalContents.toLocaleString("pt-BR")
+            : "Indisponível"}
+        </strong>
+      </p>
+      <span className="stats-subtext">
+        Lido da API pública a cada acesso
+      </span>
+    </section>
+  );
+}
+
+function TabNewsStatsSkeleton() {
+  return (
+    <section className="stats-section" aria-label="Estatísticas do TabNews">
+      <p className="stats-text">
+        Total de conteúdos publicados no TabNews:{" "}
+        <strong className="stats-value" aria-busy="true">
+          ...
+        </strong>
+      </p>
+      <span className="stats-subtext">
+        Lido da API pública a cada acesso
+      </span>
+    </section>
+  );
+}
+
+export default function Home() {
+  preconnect("https://www.tabnews.com.br");
 
   return (
     <main className="container">
@@ -45,19 +86,9 @@ export default async function Home() {
           Estamos neste exato momento reconstruindo o TabNews, um lugar na internet para quem trabalha com tecnologia e precisa consumir conteúdos com valor concreto
         </p>
 
-        <section className="stats-section" aria-label="Estatísticas do TabNews">
-          <p className="stats-text">
-            Total de conteúdos publicados no TabNews:{" "}
-            <strong className="stats-value" data-total={totalContents ?? ""}>
-              {totalContents !== null
-                ? totalContents.toLocaleString("pt-BR")
-                : "Indisponível"}
-            </strong>
-          </p>
-          <span className="stats-subtext">
-            Lido da API pública a cada acesso
-          </span>
-        </section>
+        <Suspense fallback={<TabNewsStatsSkeleton />}>
+          <TabNewsStats />
+        </Suspense>
 
         <div className="action-container">
           <a
