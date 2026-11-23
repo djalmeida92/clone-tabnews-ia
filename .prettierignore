@@ -1,0 +1,9 @@
+node_modules
+.next
+.agents
+.claude
+package-lock.json
+public
+build
+dist
+out
