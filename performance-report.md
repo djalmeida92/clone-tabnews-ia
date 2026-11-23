@@ -8,34 +8,34 @@
 
 As otimizações recentes trouxeram ganhos consistentes em tempo de resposta, renderização inicial, estabilidade visual e pontuação de auditoria:
 
-| Métrica | Antes (09/11) | Depois (Hoje) | Variação | Avaliação |
-| :--- | :---: | :---: | :---: | :--- |
-| **LCP** (Largest Contentful Paint) | 636 ms | **560 ms** | 🟢 **-76 ms (-12.0%)** | ✅ Excelente (< 2.5s) |
-| **TTFB** (Time to First Byte) | 175 ms | **134 ms** | 🟢 **-41 ms (-23.4%)** | ✅ Excelente |
-| **Render Delay** | 461 ms | **426 ms** | 🟢 **-35 ms (-7.6%)** | ✅ Reduzido |
-| **CLS** (Cumulative Layout Shift) | 0.01 | **0.00** | 🟢 **Zero shift** | ✅ Perfeito (< 0.1) |
-| **Agentic Browsing** | 67 / 100 | **100 / 100** | 🟢 **+33 pontos** | ✅ Perfeito |
-| **Tempo Total de Auditoria** | 10.02 s | **7.33 s** | 🟢 **-2.69 s (-26.8%)** | ✅ Muito mais ágil |
-| **Auditorias com Falha** | 3 falhas | **1 falha** | 🟢 **-2 falhas resolvidas** | ℹ️ Apenas favicon 404 |
+| Métrica                            | Antes (09/11) | Depois (Hoje) |          Variação           | Avaliação             |
+| :--------------------------------- | :-----------: | :-----------: | :-------------------------: | :-------------------- |
+| **LCP** (Largest Contentful Paint) |    636 ms     |  **560 ms**   |   🟢 **-76 ms (-12.0%)**    | ✅ Excelente (< 2.5s) |
+| **TTFB** (Time to First Byte)      |    175 ms     |  **134 ms**   |   🟢 **-41 ms (-23.4%)**    | ✅ Excelente          |
+| **Render Delay**                   |    461 ms     |  **426 ms**   |    🟢 **-35 ms (-7.6%)**    | ✅ Reduzido           |
+| **CLS** (Cumulative Layout Shift)  |     0.01      |   **0.00**    |      🟢 **Zero shift**      | ✅ Perfeito (< 0.1)   |
+| **Agentic Browsing**               |   67 / 100    | **100 / 100** |      🟢 **+33 pontos**      | ✅ Perfeito           |
+| **Tempo Total de Auditoria**       |    10.02 s    |  **7.33 s**   |   🟢 **-2.69 s (-26.8%)**   | ✅ Muito mais ágil    |
+| **Auditorias com Falha**           |   3 falhas    |  **1 falha**  | 🟢 **-2 falhas resolvidas** | ℹ️ Apenas favicon 404 |
 
 ---
 
 ## 🖼️ Comparativo Visual da Página
 
-| Nova Medição | Medição Anterior |
-| :---: | :---: |
+|                           Nova Medição                           |                            Medição Anterior                             |
+| :--------------------------------------------------------------: | :---------------------------------------------------------------------: |
 | ![Página Inicial — Nova Medição](./docs/screenshot-home-new.png) | ![Página Inicial — Medição Anterior](./docs/screenshot-home-before.png) |
 
 ---
 
 ## 🏆 Lighthouse Scores (Mobile)
 
-| Categoria | Score Anterior | Score Atual | Status |
-| :--- | :---: | :---: | :---: |
-| ♿ **Acessibilidade** | 95 / 100 | **100 / 100** | 🟢 **100% atingido** |
-| ✅ **Boas Práticas** | 96 / 100 | **96 / 100** | Mantido |
-| 🔍 **SEO** | 100 / 100 | **100 / 100** | Perfeito |
-| 🤖 **Agentic Browsing** | 67 / 100 | **100 / 100** | 🟢 **+33 pts** |
+| Categoria               | Score Anterior |  Score Atual  |        Status        |
+| :---------------------- | :------------: | :-----------: | :------------------: |
+| ♿ **Acessibilidade**   |    95 / 100    | **100 / 100** | 🟢 **100% atingido** |
+| ✅ **Boas Práticas**    |    96 / 100    | **96 / 100**  |       Mantido        |
+| 🔍 **SEO**              |   100 / 100    | **100 / 100** |       Perfeito       |
+| 🤖 **Agentic Browsing** |    67 / 100    | **100 / 100** |    🟢 **+33 pts**    |
 
 ---
 
