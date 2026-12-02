@@ -1,0 +1,12 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: eslint
+      glob: "*.{js,jsx,mjs,cjs,ts,tsx}"
+      run: npx eslint {staged_files}
+
+    - name: prettier
+      glob: "*.{js,jsx,mjs,cjs,ts,tsx,json,css,md}"
+      exclude:
+        - "package-lock.json"
+      run: npx prettier --check {staged_files}
