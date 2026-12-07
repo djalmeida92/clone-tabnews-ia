@@ -70,14 +70,18 @@ function TabNewsStatsSkeleton() {
 }
 
 export default function Home() {
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("Intentional home page failure for CI check");
+  }
+
   preconnect("https://www.tabnews.com.br");
 
   return (
     <main className="container">
       <ConfettiAnimation />
       <div className="card">
-        <span className="badge">🚧 Em manutenção</span>
-        <h1 className="title">Em manutenção</h1>
+        <span className="badge">🚧 Em construção</span>
+        <h1 className="title">Em construção</h1>
         <p className="description">
           Estamos neste exato momento reconstruindo o TabNews, um lugar na
           internet para quem trabalha com tecnologia e precisa consumir
