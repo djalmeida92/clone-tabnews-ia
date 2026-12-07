@@ -70,10 +70,6 @@ function TabNewsStatsSkeleton() {
 }
 
 export default function Home() {
-  if (process.env.NODE_ENV === "production") {
-    throw new Error("Intentional home page failure for CI check");
-  }
-
   preconnect("https://www.tabnews.com.br");
 
   return (
