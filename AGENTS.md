@@ -18,6 +18,10 @@ Script commands are in @package.json, under `scripts`.
 
 Commits must follow the [Conventional Commits](https://www.conventionalcommits.org) standard.
 
+## Tests
+
+**E2E tests for every route:** Every route (pages and API routes) must have an E2E test that hits the real running server and the real database (Postgres from `npm run services:up`). Never mock the server or the database in these tests. Shared helpers live in `tests/helpers/`, and API tests live in `tests/api/`, mirroring the route path.
+
 ## Communication & GitHub Guidelines
 
 **GitHub CLI:** Always use `gh` CLI for GitHub operations.
