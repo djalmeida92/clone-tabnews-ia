@@ -1,13 +1,22 @@
 import { Client } from "pg";
 
-function getClient() {
-  return new Client({
+// DATABASE_URL (e.g. Neon) takes priority; otherwise use the separate POSTGRES_* envs.
+export function getConnectionConfig() {
+  if (process.env.DATABASE_URL) {
+    return { connectionString: process.env.DATABASE_URL };
+  }
+
+  return {
     host: process.env.POSTGRES_HOST,
     port: Number(process.env.POSTGRES_PORT),
     user: process.env.POSTGRES_USER,
     password: process.env.POSTGRES_PASSWORD,
     database: process.env.POSTGRES_DB,
-  });
+  };
+}
+
+function getClient() {
+  return new Client(getConnectionConfig());
 }
 
 async function query(queryObject) {
